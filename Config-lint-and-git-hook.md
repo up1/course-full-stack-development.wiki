@@ -1,4 +1,4 @@
-# Setup Eslint Prettier and Husky in Node JS Typescript Project
+# Setup Eslint Prettier and Husky in Typescript Project
 
 
 ## Step 1 :: Install depednencies
