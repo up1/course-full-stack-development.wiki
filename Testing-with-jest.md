@@ -10,7 +10,7 @@ npm install -D jest @types/jest ts-jest ts-node
 ## Step 2 :: Config Jest and TypeScript in file `jest.config.ts`
 Create with jest
 ```
-jest --init
+npx jest --init
 ```
 
 File jest.config.ts
