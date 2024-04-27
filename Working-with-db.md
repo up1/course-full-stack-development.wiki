@@ -150,4 +150,8 @@ app.all('*', (req, res) => {
 export default app;
 ```
 
+## Step 6 :: Testing
+* Postman
+* Jest + SuperTest
+
 
