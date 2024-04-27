@@ -89,10 +89,8 @@ npx prisma studio
 File `post.controller.ts`
 ```
 import { Request, Response } from 'express';
-import { PrismaClient } from '@prisma/client';
+import prisma from '../client';
 
-// Connect to database
-const prisma = new PrismaClient();
 prisma.$connect();
 
 async function createBlogPost(req: Request, res: Response) {
@@ -123,8 +121,17 @@ export default {
   createBlogPost,
   getBlogPosts,
 };
+```
+
+File `client.ts`
+```
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+export default prisma;
 
 ```
+
 
 ## Step 5 :: Create router
 ```
@@ -186,6 +193,22 @@ test('POST /posts :: Create a new post', async () => {
 
 Failure test cases in file `post.api.failure.test.ts`
 
+Create a new posts with 500 (data invalid)
+```
+test('POST /posts :: Create a new post with error = 500', async () => {
+  const response = await request(app)
+    .post('/posts')
+    .send({
+      title: 'title',
+      // Simulate invalid data
+      content: undefined,
+    });
+
+  expect(response.status).toBe(500);
+  expect(response.body).toHaveProperty('error');
+});
+```
+
 Get all posts with 500
 ```
 import request from 'supertest';
@@ -205,22 +228,6 @@ jest.mock('../src/client', () => ({
 
 test('GET /posts :: Get all posts with error = 500', async () => {
   const response = await request(app).get('/posts');
-  expect(response.status).toBe(500);
-  expect(response.body).toHaveProperty('error');
-});
-```
-
-Create a new posts with 500 (data invalid)
-```
-test('POST /posts :: Create a new post with error = 500', async () => {
-  const response = await request(app)
-    .post('/posts')
-    .send({
-      title: 'title',
-      // Simulate invalid data
-      content: undefined,
-    });
-
   expect(response.status).toBe(500);
   expect(response.body).toHaveProperty('error');
 });
