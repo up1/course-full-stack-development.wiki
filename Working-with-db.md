@@ -14,4 +14,6 @@ npm i -S @prisma/client
 ```
 npx prisma init --datasource-provider sqlite
 ```
-Create file `prisma/schema.prisma`
+Create files
+* prisma/schema.prisma
+* .env
