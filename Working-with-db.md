@@ -54,3 +54,32 @@ model Comment {
   postId Int
 }
 ```
+
+## Step 3 :: Database migration
+
+Edit file `package.json`
+```
+"scripts": {
+    "db:migrate": "npx prisma migrate dev --name user-entity --create-only && npx prisma generate",
+    "db:push": "npx prisma db push"
+  }
+```
+
+Run to migrate database
+```
+npm run db:migrate
+```
+
+Create migration files in `prisma/migrations`
+
+Run to push the prisma schema to database
+```
+npm run db:push
+```
+
+View tables in database
+```
+npx prisma studio
+```
+
+
