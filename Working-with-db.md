@@ -82,4 +82,72 @@ View tables in database
 npx prisma studio
 ```
 
+## Step 4 :: Create post controller
+* Create a new post
+* Get all posts
+
+File `post.controller.ts`
+```
+import { Request, Response } from 'express';
+import { PrismaClient } from '@prisma/client';
+
+// Connect to database
+const prisma = new PrismaClient();
+prisma.$connect();
+
+async function createBlogPost(req: Request, res: Response) {
+  try {
+    const { title, content } = req.body;
+    const newBlogPost = await prisma.post.create({
+      data: {
+        title,
+        content,
+      },
+    });
+    res.status(200).json(newBlogPost);
+  } catch (e) {
+    res.status(500).json({ error: e });
+  }
+}
+
+const getBlogPosts = async (req: Request, res: Response) => {
+  try {
+    const blogPosts = await prisma.post.findMany();
+    res.status(200).json(blogPosts);
+  } catch (e) {
+    res.status(500).json({ error: e });
+  }
+};
+
+export default {
+  createBlogPost,
+  getBlogPosts,
+};
+
+```
+
+## Step 5 :: Create router
+```
+import express from 'express';
+import PostController from './controllers/post.controller';
+
+const app = express();
+app.use(express.json());
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Hello World from TypeScript',
+  });
+});
+
+app.post('/posts', PostController.createBlogPost);
+app.get('/posts', PostController.getBlogPosts);
+
+// Catch unregistered routes
+app.all('*', (req, res) => {
+  res.status(404).json({ error: `Route ${req.originalUrl} not found` });
+});
+
+export default app;
+```
+
 
