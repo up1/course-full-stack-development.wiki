@@ -150,8 +150,80 @@ app.all('*', (req, res) => {
 export default app;
 ```
 
-## Step 6 :: Testing
+## Step 6 :: Testing with Success cases
 * Postman
 * Jest + SuperTest
+
+### Testing with Jest + SuperTest
+
+Success test cases in file `post.api.test.ts`
+```
+import request from 'supertest';
+
+import app from '../src/app';
+
+test('GET /posts :: Success to get all posts', async () => {
+  const response = await request(app).get('/posts');
+  expect(response.status).toBe(200);
+  expect(Array.isArray(response.body)).toBe(true);
+});
+
+test('POST /posts :: Create a new post', async () => {
+  const response = await request(app)
+    .post('/posts')
+    .send({
+      title: 'title',
+      content: 'content',
+    });
+
+  expect(response.status).toBe(200);
+  expect(response.body).toHaveProperty('title', 'title');
+  expect(response.body).toHaveProperty('content', 'content');
+});
+```
+
+## Step 7 :: Testing with Failure cases
+
+Failure test cases in file `post.api.failure.test.ts`
+
+Get all posts with 500
+```
+import request from 'supertest';
+import app from '../src/app';
+
+jest.mock('../src/client', () => ({
+  __esModule: true, // this property makes it work
+  default: {
+    $connect: jest.fn(),
+    post: {
+      findMany: jest.fn().mockImplementation(() => {
+        throw new Error('Database error');
+      }),
+    },
+  },
+}));
+
+test('GET /posts :: Get all posts with error = 500', async () => {
+  const response = await request(app).get('/posts');
+  expect(response.status).toBe(500);
+  expect(response.body).toHaveProperty('error');
+});
+```
+
+Create a new posts with 500 (data invalid)
+```
+test('POST /posts :: Create a new post with error = 500', async () => {
+  const response = await request(app)
+    .post('/posts')
+    .send({
+      title: 'title',
+      // Simulate invalid data
+      content: undefined,
+    });
+
+  expect(response.status).toBe(500);
+  expect(response.body).toHaveProperty('error');
+});
+```
 
 
