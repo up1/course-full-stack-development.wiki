@@ -82,6 +82,28 @@ View tables in database
 npx prisma studio
 ```
 
+
+### Generate DBML from prisma schema
+* [Prisma DBML Generator](https://www.npmjs.com/package/prisma-dbml-generator)
+
+Install
+```
+npm install -D prisma-dbml-generator
+```
+Add generator in file `prisma.schema`
+```
+generator dbml {
+  provider = "prisma-dbml-generator"
+}
+```
+Run to generate DBML from schema
+```
+npx prisma generate
+```
+
+Create DBML in `./prisma/dbml`
+
+
 ## Step 4 :: Create post controller
 * Create a new post
 * Get all posts
