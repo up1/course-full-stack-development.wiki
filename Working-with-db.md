@@ -255,4 +255,95 @@ test('GET /posts :: Get all posts with error = 500', async () => {
 });
 ```
 
+## Step 8 :: Refactoring code
+* Controller => receive request and return response
+* Repository => manage data from database
+
+Create file `repositories/post.repository.ts`
+```
+import prisma from '../client';
+
+prisma.$connect();
+
+interface Post {
+  id: number;
+  title: string;
+  content: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+interface IPostRepository {
+  createPost(title: string, content: string): Promise<Post>;
+  getPosts(): Promise<Post[]>;
+}
+
+class PrismaPostRepository implements IPostRepository {
+  async createPost(title: string, content: string): Promise<Post> {
+    try {
+      const post = await prisma.post.create({
+        data: {
+          title,
+          content,
+        },
+      });
+      return post;
+    } catch (error) {
+      throw new Error('Error creating post');
+    }
+  }
+
+  async getPosts(): Promise<Post[]> {
+    try {
+      const posts = await prisma.post.findMany();
+      return posts;
+    } catch (error) {
+      throw new Error('Error getting posts');
+    }
+  }
+}
+export default {
+  PrismaPostRepository,
+};
+```
+
+Edit file `controllers/post.controller.ts`
+```
+import { Request, Response } from 'express';
+import repository from '../repositories/post.repository';
+
+async function createBlogPost(req: Request, res: Response) {
+  try {
+    const { title, content } = req.body;
+    // Call repository to create a new blog post
+    const postRepository = new repository.PrismaPostRepository();
+    const newBlogPost = await postRepository.createPost(title, content);
+    res.status(200).json(newBlogPost);
+  } catch (e) {
+    res.status(500).json({ error: e });
+  }
+}
+
+const getBlogPosts = async (req: Request, res: Response) => {
+  try {
+    // Call repository to get all blog posts
+    const postRepository = new repository.PrismaPostRepository();
+    const blogPosts = await postRepository.getPosts();
+    res.status(200).json(blogPosts);
+  } catch (e) {
+    res.status(500).json({ error: e });
+  }
+};
+
+export default {
+  createBlogPost,
+  getBlogPosts,
+};
+```
+
+Run all tests (passed)
+```
+npm test
+```
+
 
