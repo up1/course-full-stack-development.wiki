@@ -94,3 +94,21 @@ export default defineNuxtConfig({
 ```
 
 ### Try to create Products domain !!
+
+## Step 6 :: Shared state for all domain
+* Pinia
+
+```
+npm install pinia @pinia/nuxt
+```
+
+Edit file `nuxt.config.ts` to add pinia module
+```
+export default defineNuxtConfig({
+  devtools: { enabled: true },
+
+  modules: ['@nuxtjs/tailwindcss', '@nuxt/pinia'],
+
+  extends: ['./domains/users', './domains/products'],
+})
+```
