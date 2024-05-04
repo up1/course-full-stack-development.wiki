@@ -53,3 +53,29 @@ export default defineNuxtConfig({
     </div>
 </template>
 ```
+
+## Step 4 :: Create User domain
+* /domains
+  * pages
+    * users
+      * index.vue
+  * nuxt.config.ts
+  
+File `index.vue`
+```
+<template>
+    <div class="container mx-auto">
+        <h1 class="text-5xl mb-5">Users</h1>
+        <p class="mb-5">
+            Users domain
+        </p>
+    </div>
+</template>
+```
+
+File `nuxt.config.ts`
+```
+export default defineNuxtConfig({
+  routeRules: {},
+})
+```
