@@ -91,5 +91,6 @@ export default defineNuxtConfig({
 
   extends: ['./domains/users', './domains/products'],
 })
-
 ```
+
+### Try to create Products domain !!
