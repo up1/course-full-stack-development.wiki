@@ -56,8 +56,8 @@ export default defineNuxtConfig({
 
 ## Step 4 :: Create User domain
 * /domains
-  * pages
-    * users
+  * /pages
+    * /users
       * index.vue
   * nuxt.config.ts
   
@@ -78,4 +78,18 @@ File `nuxt.config.ts`
 export default defineNuxtConfig({
   routeRules: {},
 })
+```
+
+## Step 5 :: Edit file `nuxt.config.ts` of NuxtJS application
+* Try to extends with users and products modules
+
+```
+export default defineNuxtConfig({
+  devtools: { enabled: true },
+
+  modules: ['@nuxtjs/tailwindcss'],
+
+  extends: ['./domains/users', './domains/products'],
+})
+
 ```
