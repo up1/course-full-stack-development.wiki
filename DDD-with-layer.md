@@ -104,11 +104,13 @@ npm install pinia @pinia/nuxt
 
 Edit file `nuxt.config.ts` to add pinia module
 ```
+// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
-  modules: ['@nuxtjs/tailwindcss', '@nuxt/pinia'],
+  modules: ['@nuxtjs/tailwindcss', '@pinia/nuxt'],
 
   extends: ['./domains/users', './domains/products'],
 })
+
 ```
