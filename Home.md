@@ -6,4 +6,4 @@
 
 * NuxtJS
   * [DDD with Layers](DDD-with-layer)
-  * DDD with Modules
+  * [DDD with Modules](DDD-with-module)
