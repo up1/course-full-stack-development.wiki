@@ -42,3 +42,14 @@ export default defineNuxtConfig({
   </div>
 </template>
 ```
+
+## Step 3 :: Create `pages/index.vue` for Nuxt application
+```
+<template>
+    <div class="h-screen flex items-center justify-center -mt-24">
+        <h1 class="text-2xl text-center p-5">
+            Index page from NuxtJS application
+        </h1>
+    </div>
+</template>
+```
