@@ -100,6 +100,7 @@ export default defineNuxtConfig({
 
 ```
 npm install pinia @pinia/nuxt
+npm i -D @pinia-plugin-persistedstate/nuxt
 ```
 
 Edit file `nuxt.config.ts` to add pinia module
@@ -108,7 +109,7 @@ Edit file `nuxt.config.ts` to add pinia module
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
-  modules: ['@nuxtjs/tailwindcss', '@pinia/nuxt'],
+  modules: ['@nuxtjs/tailwindcss', '@pinia/nuxt', '@pinia-plugin-persistedstate/nuxt'],
 
   extends: ['./domains/users', './domains/products'],
 })
@@ -132,7 +133,8 @@ export const useStore = defineStore({
         getData(state) {
             return state.sharedData
         }
-    }
+    },
+    persist: true,
 })
 ```
 
