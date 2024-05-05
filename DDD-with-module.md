@@ -78,3 +78,10 @@ const store = useStore()
 const data = store.getData
 </script>
 ```
+
+## Step 5 :: Use stores in modules
+```
+import { useOrderStore } from '../stores/order'
+const orderStore = useOrderStore()
+const dataOrder = orderStore.getData
+```
