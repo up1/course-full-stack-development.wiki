@@ -56,10 +56,11 @@ export default defineNuxtConfig({
 
 ## Step 4 :: Create User domain
 * /domains
-  * /pages
-    * /users
-      * index.vue
-  * nuxt.config.ts
+  * /users
+    * /pages
+       * /users
+         * index.vue
+    * nuxt.config.ts
   
 File `index.vue`
 ```
