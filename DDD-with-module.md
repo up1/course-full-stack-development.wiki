@@ -85,3 +85,46 @@ import { useOrderStore } from '../stores/order'
 const orderStore = useOrderStore()
 const dataOrder = orderStore.getData
 ```
+
+Fix to auto load stores
+```
+import { defineNuxtModule } from '@nuxt/kit'
+import { createResolver } from 'nuxt/kit';
+const path = require('path')
+
+export default defineNuxtModule({
+  meta: {
+    name: 'orders',
+  },
+  setup(options, nuxt) {
+  
+    const { resolve } = createResolver(import.meta.url);
+  
+    nuxt.hook('pages:extend', (pages) => {
+      pages.push({
+        name: 'orders',
+        path: '/orders',
+        file: resolve(__dirname, './pages/index.vue'),
+      });
+    });
+
+    nuxt.hook('components:dirs', (dirs) => {
+      dirs.push({
+        path: path.resolve(__dirname, 'components'),
+      })
+    });
+
+    nuxt.hook('imports:dirs', (dirs) => {
+      dirs.push(
+        path.resolve(__dirname, './stores'),
+      )
+    });
+  }
+})
+```
+
+Use again
+```
+const orderStore = useOrderStore()
+const dataOrder = orderStore.getData
+```
