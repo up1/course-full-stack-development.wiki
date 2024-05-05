@@ -45,15 +45,18 @@ export default defineNuxtModule({
 
 Edit file `nuxt.config.ts`
 ```
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
   modules: ['@nuxtjs/tailwindcss', 
-  '@pinia/nuxt', '@pinia-plugin-persistedstate/nuxt', 
-  '~/modules/orders/index'],
+  '@pinia/nuxt', '@pinia-plugin-persistedstate/nuxt', '~/modules/orders/index'],
 
   extends: ['./domains/users', './domains/products'],
+
+  // Disable SSR
+  routeRules: {
+    '/orders': { ssr: false },
+  },
 })
 ```
 
